@@ -1,25 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace MageSuite\JsTranslationFix\Test\Integration;
 
 class TranslationJsConfigTest extends \PHPUnit\Framework\TestCase
 {
-    /**
-     * @var \Magento\Translation\Model\Js\Config
-     */
-    private $config;
-
-    /**
-     * @var \Magento\Translation\Model\Js\DataProvider
-     */
-    private $phraseProvider;
-
-    public function codeSnippetsProvider(): array
-    {
-        return [
-            ['function(e){return/\d/.test(e)},e.mage.__("Please provide house number."))}}', 'Please provide house number.']
-        ];
-    }
+    protected ?\Magento\Translation\Model\Js\Config $config;
+    protected ?\Magento\Translation\Model\Js\DataProvider $phraseProvider;
 
     public function setUp(): void
     {
@@ -30,13 +18,13 @@ class TranslationJsConfigTest extends \PHPUnit\Framework\TestCase
             ->create(\Magento\Translation\Model\Js\DataProvider::class);
     }
 
-    public function testThatConfigContainsMoreThanOneRegexp()
+    public function testThatConfigContainsMoreThanOneRegexp(): void
     {
         /* This is to ensure that we haven't completely overwritten it. */
         $this->assertGreaterThan(1, count($this->config->getPatterns()));
     }
 
-    public function testThatConfigContainsAdditionalRegexp()
+    public function testThatConfigContainsAdditionalRegexp(): void
     {
         $this->assertArrayHasKey('cs_translation_widget', $this->config->getPatterns());
     }
@@ -44,12 +32,19 @@ class TranslationJsConfigTest extends \PHPUnit\Framework\TestCase
     /**
      * @dataProvider codeSnippetsProvider
      */
-    public function testThatPhraseIsExtractedFromMinifiedCode(string $code, string $phrase)
+    public function testThatPhraseIsExtractedFromMinifiedCode(string $code, string $phrase): void
     {
         $getPhrases = new \ReflectionMethod(\Magento\Translation\Model\Js\DataProvider::class, 'getPhrases');
         $getPhrases->setAccessible(true);
         $phrases = $getPhrases->invoke($this->phraseProvider, $code);
 
         $this->assertContains($phrase, $phrases);
+    }
+
+    public static function codeSnippetsProvider(): array
+    {
+        return [
+            ['function(e){return/\d/.test(e)},e.mage.__("Please provide house number."))}}', 'Please provide house number.']
+        ];
     }
 }
