@@ -11,11 +11,8 @@ class TranslationJsConfigTest extends \PHPUnit\Framework\TestCase
 
     public function setUp(): void
     {
-        $this->config = \Magento\TestFramework\Helper\Bootstrap::getObjectManager()
-            ->create(\Magento\Translation\Model\Js\Config::class);
-
-        $this->phraseProvider = \Magento\TestFramework\Helper\Bootstrap::getObjectManager()
-            ->create(\Magento\Translation\Model\Js\DataProvider::class);
+        $this->config = \Magento\TestFramework\Helper\Bootstrap::getObjectManager()->get(\Magento\Translation\Model\Js\Config::class);
+        $this->phraseProvider = \Magento\TestFramework\Helper\Bootstrap::getObjectManager()->get(\Magento\Translation\Model\Js\DataProvider::class);
     }
 
     public function testThatConfigContainsMoreThanOneRegexp(): void
