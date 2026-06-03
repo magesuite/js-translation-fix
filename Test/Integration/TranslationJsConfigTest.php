@@ -31,7 +31,8 @@ class TranslationJsConfigTest extends \PHPUnit\Framework\TestCase
      */
     public function testThatPhraseIsExtractedFromMinifiedCode(string $code, string $phrase): void
     {
-        $phrases = $this->phraseProvider->getPhrases($code);
+        $getPhrases = new \ReflectionMethod(\Magento\Translation\Model\Js\DataProvider::class, 'getPhrases');
+        $phrases = $getPhrases->invoke($this->phraseProvider, $code);
 
         $this->assertContains($phrase, $phrases);
     }
