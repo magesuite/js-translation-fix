@@ -26,9 +26,7 @@ class TranslationJsConfigTest extends \PHPUnit\Framework\TestCase
         $this->assertArrayHasKey('cs_translation_widget', $this->config->getPatterns());
     }
 
-    /**
-     * @dataProvider codeSnippetsProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('codeSnippetsProvider')]
     public function testThatPhraseIsExtractedFromMinifiedCode(string $code, string $phrase): void
     {
         $getPhrases = new \ReflectionMethod(\Magento\Translation\Model\Js\DataProvider::class, 'getPhrases');
